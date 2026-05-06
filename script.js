@@ -1,80 +1,72 @@
-let lista_nomes = ["Jeferson", "Dionatan", "Leidi", "celma", "Jefe", "carlos"]
+let lista_nome = ["Jeferson", "Dionatam", "Ulton"]
 
-const lista = document.getElementById("lista")
-const input = document.getElementById("texto")
+function mostrar_nome() {
+    const lista_pagina = document.getElementById('lista')
+    
+    lista_pagina.innerHTML = "" 
 
-function renderizar(array = lista_nomes){
-    lista.innerHTML = ""
-
-    for(let nome of array){
-        let li = document.createElement("li")
-        li.innerText = nome
-        lista.appendChild(li)
+    for (let item of lista_nome) {
+        let elemento = document.createElement('li')
+        elemento.innerText = item
+        lista_pagina.appendChild(elemento)
     }
 }
 
-renderizar()
 
-document.getElementById("final").onclick = function(){
-    if(input.value){
-        lista_nomes.push(input.value)
-        input.value = ""
-        renderizar()
-    }
+function adicionarFinal() {
+    let nome = document.getElementById('nome_input').value
+    
+    lista_nome.push(nome) 
+    mostrar_nome()        
 }
 
-document.getElementById("inicio").onclick = function(){
-    if(input.value){
-        lista_nomes.unshift(input.value)
-        input.value = ""
-        renderizar()
-    }
+function removerUltimo() {
+    lista_nome.pop()           
+    mostrar_nome()
 }
 
-document.getElementById("removerUltimo").onclick = function(){
-    lista_nomes.pop()
-    renderizar()
+function adicionarInicio() {
+    let nome = document.getElementById('nome_input').value
+    lista_nome.unshift(nome)
+    mostrar_nome()
 }
 
-document.getElementById("removerPrimeiro").onclick = function(){
-    lista_nomes.shift()
-    renderizar()
+function removerPrimeiro() {
+    lista_nome.shift()         
+    mostrar_nome()
 }
 
-function contarMaisDe5(){
+document.addEventListener("DOMContentLoaded", () => {
+    mostrar_nome() 
+})
+
+function contarNomes() {
     let contador = 0
-
-    for(let nome of lista_nomes){
-        if(nome.length > 5){
+    for (let item of lista_nome) {
+        if (item.length > 5) {
             contador++
         }
     }
-
-    alert("Quantidade: " + contador)
+    alert("Existem " + contador + " nomes com mais de 5 letras.")
 }
 
-function mostrarMaiusculo(){
-    lista.innerHTML = ""
+function mostrarMaiusculo() {
+    const lista_pagina = document.getElementById('lista')
+    lista_pagina.innerHTML = ""
 
-    lista_nomes.forEach(function(nome){
-        let li = document.createElement("li")
-        li.innerText = nome.toUpperCase()
-        lista.appendChild(li)
+   
+    lista_nome.forEach((item) => {
+        let elemento = document.createElement('li')
+        elemento.innerText = item.toUpperCase() 
+        lista_pagina.appendChild(elemento)
     })
 }
 
-function filtrarNomes(){
-    let filtrados = lista_nomes.filter(function(nome){
-        return nome.length > 5
-    })
-
-    renderizar(filtrados)
+function filtrarNomes() {
+    lista_nome = lista_nome.filter(nome => nome.length > 5)
+    mostrar_nome()
 }
 
-function mapMaiusculo(){
-    let novos = lista_nomes.map(function(nome){
-        return nome.toUpperCase()
-    })
-
-    renderizar(novos)
-}
+document.addEventListener("DOMContentLoaded", () => {
+    mostrar_nome()
+})

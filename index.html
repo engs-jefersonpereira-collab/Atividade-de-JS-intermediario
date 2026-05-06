@@ -2,26 +2,32 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Atividade Intermediaria</title>
-    <script src="script.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade de Alunos</title>
+    <script src="script.js"></script>
 </head>
 <body>
 
-    <input type="text" id="texto" placeholder="Digite um nome">
+    <section>
+        <h2>Lista de Alunos</h2>
+        <ul id="lista"></ul>
 
-    <button id="final">Adicionar no final</button>
-    <button id="inicio">Adicionar no início</button>
-    <button id="removerUltimo">Remover último</button>
-    <button id="removerPrimeiro">Remover primeiro</button>
+        <br>
+        <input type="text" id="nome_input">
+       <button onclick="adicionarFinal()">Adicionar no final</button>
+       <button onclick="adicionarInicio()">Adicionar ao Início</button>
+        <button onclick="removerUltimo()">Pop (Remover Último)</button>
+        <button onclick="removerPrimeiro()">Shift (Remover Primeiro)</button>
 
-    <br><br>
+        <br><br>
+        <hr>
+        <br>
 
-    <button onclick="contarMaisDe5()">Contar nomes > 5 letras</button>
-    <button onclick="mostrarMaiusculo()">Mostrar MAIÚSCULO</button>
-    <button onclick="filtrarNomes()">Filtrar > 5 letras</button>
-    <button onclick="mapMaiusculo()">Transformar em MAIÚSCULO</button>
+        <button onclick="contarNomes()">Contar > 5 letras</button>
+        <button onclick="mostrarMaiusculo()">Mostrar em MAIÚSCULO</button>
+        <button onclick="filtrarNomes()">Filtrar (Apenas > 5 letras)</button>
 
-    <ul id="lista"></ul>
+    </section>
 
 </body>
 </html>
