@@ -1,11 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Atividade Intermediaria</title>
+    <script src="script.js" defer></script>
 </head>
 <body>
-    
+
+    <input type="text" id="texto" placeholder="Digite um nome">
+
+    <button id="final">Adicionar no final</button>
+    <button id="inicio">Adicionar no início</button>
+    <button id="removerUltimo">Remover último</button>
+    <button id="removerPrimeiro">Remover primeiro</button>
+
+    <br><br>
+
+    <button onclick="contarMaisDe5()">Contar nomes > 5 letras</button>
+    <button onclick="mostrarMaiusculo()">Mostrar MAIÚSCULO</button>
+    <button onclick="filtrarNomes()">Filtrar > 5 letras</button>
+    <button onclick="mapMaiusculo()">Transformar em MAIÚSCULO</button>
+
+    <ul id="lista"></ul>
+
 </body>
 </html>
